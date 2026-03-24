@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samriddhi Jaiswal ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #00e599;
+    --pink-light: #7fffd4;
+    --pink-glow: #00e59944;
+    --green: #00c278;
+    --green-dark: #00a86b;
+    --green-glow: #00c27844;
+    --bg: #030f08;
+    --card: #071a0f;
+    --text: #f0f0f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.18s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 20% 40%, #00e59922 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 60%, #00c27822 0%, transparent 70%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, #041a0c 0%, var(--bg) 100%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { filter: hue-rotate(0deg) brightness(1); }
+    100% { filter: hue-rotate(10deg) brightness(1.08); }
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(110vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* Profile image container */
+  .avatar-wrapper {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease 0.2s both;
+  }
+
+  .avatar-ring {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(var(--pink), var(--green), var(--pink-light), var(--green-dark), var(--pink));
+    animation: spin 4s linear infinite;
+    box-shadow: 0 0 40px var(--pink-glow), 0 0 80px var(--green-glow);
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a0a2e, #0a1a2e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-emoji {
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--pink));
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.05); }
+  }
+
+  /* Name */
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1;
+    z-index: 2;
+    position: relative;
+    background: linear-gradient(90deg, var(--pink), var(--green), var(--pink-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease 0.4s both;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px var(--pink-glow));
+  }
+
+  .hero-handle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--green);
+    z-index: 2;
+    position: relative;
+    margin-top: 0.3rem;
+    animation: fadeInUp 1s ease 0.6s both;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: #888;
+    z-index: 2;
+    position: relative;
+    margin-top: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease 0.8s both;
+  }
+
+  .hero-flags {
+    font-size: 1.8rem;
+    z-index: 2;
+    position: relative;
+    margin-top: 1rem;
+    animation: fadeInUp 1s ease 1s both;
+    filter: drop-shadow(0 0 8px var(--green-glow));
+  }
+
+  /* Badges */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+    margin-top: 1.5rem;
+    animation: fadeInUp 1s ease 1.1s both;
+  }
+
+  .badge {
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1.5px solid;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: none;
+  }
+  .badge:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 0 20px currentColor;
+  }
+  .badge.pink { border-color: var(--pink); color: var(--pink); background: var(--pink-glow); }
+  .badge.green { border-color: var(--green); color: var(--green); background: var(--green-glow); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 2;
+    animation: fadeIn 2s ease 2s both;
+    color: #555;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--pink);
+    border-bottom: 2px solid var(--pink);
+    transform: rotate(45deg);
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%,100% { transform: rotate(45deg) translateY(0); opacity: 1; }
+    50% { transform: rotate(45deg) translateY(5px); opacity: 0.4; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text);
+  }
+  .section-title span {
+    background: linear-gradient(90deg, var(--pink), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* About card */
+  .about-card {
+    background: var(--card);
+    border: 1px solid #ffffff0f;
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px var(--pink-glow), 0 0 30px var(--green-glow);
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--green), var(--pink));
+    border-radius: 24px 24px 0 0;
+  }
+
+  .about-text {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #c0c0d0;
+  }
+
+  .about-highlight {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--pink-glow), var(--green-glow));
+    border-radius: 6px;
+    padding: 0 0.4rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .quote-block {
+    margin-top: 1.8rem;
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--pink);
+    background: #ff3e8e08;
+    border-radius: 0 12px 12px 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--pink-light);
+  }
+
+  /* Vibes grid */
+  .vibes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .vibe-card {
+    background: var(--card);
+    border: 1px solid #ffffff08;
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vibe-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 100%, var(--glow-color) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    --glow-color: var(--pink-glow);
+  }
+
+  .vibe-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--pink);
+    box-shadow: 0 20px 50px var(--pink-glow);
+  }
+  .vibe-card:hover::after { opacity: 1; }
+  .vibe-card.green-vibe:hover { border-color: var(--green); box-shadow: 0 20px 50px var(--green-glow); }
+  .vibe-card.green-vibe { --glow-color: var(--green-glow); }
+
+  .vibe-icon { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .vibe-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+  .vibe-desc { font-size: 0.82rem; color: #777; line-height: 1.5; }
+
+  /* Stats */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: 150px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid #ffffff08;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--green));
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* Marquee */
+  .marquee-section {
+    overflow: hidden;
+    padding: 2rem 0;
+    border-top: 1px solid #ffffff08;
+    border-bottom: 1px solid #ffffff08;
+    background: #0d0d15;
+    position: relative;
+    z-index: 1;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .marquee-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+  }
+  .marquee-item.green .dot { background: var(--green); }
+  .marquee-item.green { color: #1a3a2a; }
+
+  /* Social / Connect */
+  .connect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .connect-card {
+    background: var(--card);
+    border: 1px solid #ffffff08;
+    border-radius: 20px;
+    padding: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.35s ease;
+    cursor: none;
+  }
+
+  .connect-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 40px var(--pink-glow);
+  }
+
+  .connect-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .connect-platform { font-weight: 700; font-size: 0.95rem; }
+  .connect-handle { font-size: 0.8rem; color: #666; margin-top: 0.15rem; }
+
+  /* Fun Zone */
+  .fun-zone {
+    background: linear-gradient(135deg, #041a0c, #071f10);
+    border-radius: 32px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid #ffffff0a;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fun-zone::before {
+    content: '🔥🍿✨💚🌸🔥🍿✨💚🌸';
+    position: absolute;
+    top: 1rem; left: 0; right: 0;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    opacity: 0.15;
+    animation: scroll-emoji 8s linear infinite;
+  }
+
+  @keyframes scroll-emoji {
+    0% { transform: translateX(20px); }
+    100% { transform: translateX(-20px); }
+  }
+
+  .fun-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+
+  .fun-desc {
+    color: #888;
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+
+  .fun-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+
+  .fun-tag {
+    padding: 0.4rem 1rem;
+    background: #ffffff08;
+    border: 1px solid #ffffff10;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: #aaa;
+    transition: all 0.3s;
+  }
+
+  .fun-tag:hover {
+    background: var(--pink-glow);
+    border-color: var(--pink);
+    color: var(--pink);
+    transform: scale(1.05);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #333;
+    font-size: 0.85rem;
+    border-top: 1px solid #ffffff06;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span {
+    background: linear-gradient(90deg, var(--pink), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  /* Animations */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Intersection Observer targets */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Glitch effect on name hover */
+  .hero-name:hover {
+    animation: glitch 0.5s ease;
+  }
+
+  @keyframes glitch {
+    0% { filter: drop-shadow(0 0 30px var(--pink-glow)); }
+    20% { filter: drop-shadow(3px 0 0 var(--pink)) drop-shadow(-3px 0 0 var(--green)); }
+    40% { filter: drop-shadow(-3px 0 0 var(--pink)) drop-shadow(3px 0 0 var(--green)); }
+    60% { filter: drop-shadow(2px 0 0 var(--green)) drop-shadow(-2px 0 0 var(--pink)); }
+    80% { filter: drop-shadow(-1px 0 0 var(--pink)) drop-shadow(1px 0 0 var(--green)); }
+    100% { filter: drop-shadow(0 0 30px var(--pink-glow)); }
+  }
+
+  @media (max-width: 600px) {
+    .vibes-grid { grid-template-columns: 1fr 1fr; }
+    .connect-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-direction: column; }
+    .stat-box { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="avatar-wrapper">
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        <span class="avatar-emoji">👸</span>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="hero-name">Samriddhi Jaiswal</h1>
+  <div class="hero-handle">@theknownvlogger</div>
+  <div class="hero-tagline">Trader · Traveller · Content Creator</div>
+  <div class="hero-flags">🇮🇳 &nbsp; ✈️ &nbsp; 📈</div>
+
+  <div class="badges">
+    <span class="badge pink">🌸 Full Masti</span>
+    <span class="badge green">💸 Hobby Trader</span>
+    <span class="badge pink">✈️ Wanderlust</span>
+    <span class="badge green">☕ Commerce Stream</span>
+    <span class="badge pink">🔥 Full Garreb</span>
+    <span class="badge green">🍿 Full Chamar Asa</span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot"></span>Samriddhi Jaiswal</span>
+    <span class="marquee-item green"><span class="dot"></span>Full Masti Mode 🔥</span>
+    <span class="marquee-item"><span class="dot"></span>India 🇮🇳</span>
+    <span class="marquee-item green"><span class="dot"></span>Stocks & Candlesticks 📈</span>
+    <span class="marquee-item"><span class="dot"></span>Wanderlust ✈️</span>
+    <span class="marquee-item green"><span class="dot"></span>Commerce Queen 👑</span>
+    <span class="marquee-item"><span class="dot"></span>Chamar Asa 🍿❤️‍🔥</span>
+    <span class="marquee-item green"><span class="dot"></span>Vibes Only ✨</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="dot"></span>Samriddhi Jaiswal</span>
+    <span class="marquee-item green"><span class="dot"></span>Full Masti Mode 🔥</span>
+    <span class="marquee-item"><span class="dot"></span>India 🇮🇳</span>
+    <span class="marquee-item green"><span class="dot"></span>Stocks & Candlesticks 📈</span>
+    <span class="marquee-item"><span class="dot"></span>Wanderlust ✈️</span>
+    <span class="marquee-item green"><span class="dot"></span>Commerce Queen 👑</span>
+    <span class="marquee-item"><span class="dot"></span>Chamar Asa 🍿❤️‍🔥</span>
+    <span class="marquee-item green"><span class="dot"></span>Vibes Only ✨</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section>
+  <div class="reveal">
+    <div class="section-label">The Story</div>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-card">
+      <p class="about-text">
+        Hey! I'm <span class="about-highlight">Samriddhi</span> — a wild mix of a commerce nerd, stock market enthusiast, and a girl who's got her passport always packed. Born and raised in the heart of <span class="about-highlight">India 🇮🇳</span>, I bring the full desi energy to everything I do — whether it's reading candlestick charts at midnight or planning a spontaneous weekend trip to nowhere.
+      </p>
+      <p class="about-text" style="margin-top:1rem;">
+        Commerce stream graduate with a <span class="about-highlight">passion for trading</span> as a hobby — I love understanding markets, money, and all the chaos in between. Off charts? You'll find me on roads, cafes, and living life with full <span class="about-highlight">🔥 masti energy</span>.
+      </p>
+      <div class="quote-block">
+        "Full masti, full garreb, full chamar asa — that's the vibe. 😂❤️‍🔥🍿"
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Vibes Given</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">📈</div>
+      <div class="stat-label">Charts Analyzed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">🌍</div>
+      <div class="stat-label">Places Explored</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">☕</div>
+      <div class="stat-label">Coffees Consumed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VIBES ── -->
+<section>
+  <div class="reveal">
+    <div class="section-label">My World</div>
+    <h2 class="section-title">The <span>Vibes</span></h2>
+    <div class="vibes-grid">
+      <div class="vibe-card">
+        <span class="vibe-icon">📈</span>
+        <div class="vibe-title">Hobby Trader</div>
+        <div class="vibe-desc">Candlesticks, charts, and a cup of chai — that's my trading setup. Markets are just vibes in numbers.</div>
+      </div>
+      <div class="vibe-card green-vibe">
+        <span class="vibe-icon">✈️</span>
+        <div class="vibe-title">Travel Addict</div>
+        <div class="vibe-desc">New places, new faces, new stories. Every trip is a new chapter of this chaotic beautiful life.</div>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-icon">🎓</span>
+        <div class="vibe-title">Commerce Steam</div>
+        <div class="vibe-desc">Accounts, economics, business studies — commerce gave me the language to read the world differently.</div>
+      </div>
+      <div class="vibe-card green-vibe">
+        <span class="vibe-icon">🎥</span>
+        <div class="vibe-title">Content Vlogger</div>
+        <div class="vibe-desc">Capturing real moments, real laughs, and all the unfiltered desi drama for the gram.</div>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-icon">🇮🇳</span>
+        <div class="vibe-title">Proudly Indian</div>
+        <div class="vibe-desc">Desi at heart, global in dreams. India made me who I am — chaotic, warm, and full of life.</div>
+      </div>
+      <div class="vibe-card green-vibe">
+        <span class="vibe-icon">🔥</span>
+        <div class="vibe-title">Full Masti</div>
+        <div class="vibe-desc">Life is too short for boring days. Eat, laugh, travel, repeat — that's the only formula I know.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FUN ZONE ── -->
+<section>
+  <div class="reveal">
+    <div class="fun-zone">
+      <div class="fun-title">The Real Energy 😂❤️‍🔥🍿</div>
+      <p class="fun-desc">
+        Full garreb, full masti, full chamar asa — I am that one girl who will laugh at her own jokes, cry watching travel reels, and still read balance sheets at 2 AM. No filter. Just vibes.
+      </p>
+      <div class="fun-tags">
+        <span class="fun-tag">😂 Comedy Kween</span>
+        <span class="fun-tag">🍿 Snack Mode 24/7</span>
+        <span class="fun-tag">❤️‍🔥 Hot Mess</span>
+        <span class="fun-tag">💃 Dance Break Every Hour</span>
+        <span class="fun-tag">🤑 Financially Aware</span>
+        <span class="fun-tag">🌙 Night Owl Trader</span>
+        <span class="fun-tag">☕ Chai Over Coffee</span>
+        <span class="fun-tag">🗺️ Always Planning A Trip</span>
+        <span class="fun-tag">📱 Insta Addict</span>
+        <span class="fun-tag">✨ Delulu Goals</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONNECT ── -->
+<section>
+  <div class="reveal">
+    <div class="section-label">Find Me Here</div>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <div class="connect-grid">
+      <a href="https://www.instagram.com/theknownvlogger?igsh=MXQzd2ppaTMwb3JtMg==" target="_blank" class="connect-card">
+        <div class="connect-icon" style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">📸</div>
+        <div>
+          <div class="connect-platform">Instagram</div>
+          <div class="connect-handle">@theknownvlogger</div>
+        </div>
+      </a>
+      <div class="connect-card" style="pointer-events:none; opacity:0.5;">
+        <div class="connect-icon" style="background: linear-gradient(135deg, #1da1f2, #0d8ecf);">🐦</div>
+        <div>
+          <div class="connect-platform">Twitter / X</div>
+          <div class="connect-handle">Coming soon...</div>
+        </div>
+      </div>
+      <div class="connect-card" style="pointer-events:none; opacity:0.5;">
+        <div class="connect-icon" style="background: linear-gradient(135deg, #ff0000, #cc0000);">🎥</div>
+        <div>
+          <div class="connect-platform">YouTube</div>
+          <div class="connect-handle">Coming soon...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>Made with 💚🌸 for <span>Samriddhi Jaiswal</span></div>
+  <div style="margin-top:0.5rem;">Full Masti · Full Garreb · Full Chamar Asa 😂❤️‍🔥🍿</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Particles
+  function spawnParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const isGreen = Math.random() > 0.5;
+    const size = Math.random() * 6 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      background: ${isGreen ? '#00e599' : '#ff3e8e'};
+      animation-duration: ${Math.random() * 8 + 6}s;
+      animation-delay: ${Math.random() * 5}s;
+      box-shadow: 0 0 ${size * 2}px ${isGreen ? '#00e599' : '#ff3e8e'};
+    `;
+    document.getElementById('particles').appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+  setInterval(spawnParticle, 300);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger children
+        e.target.querySelectorAll('.vibe-card, .connect-card, .stat-box').forEach((el, i) => {
+          el.style.transitionDelay = (i * 0.08) + 's';
+          el.style.opacity = 0;
+          el.style.transform = 'translateY(30px)';
+          setTimeout(() => {
+            el.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.opacity = 1;
+            el.style.transform = 'translateY(0)';
+          }, 100 + i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Easter egg on name click
+  document.querySelector('.hero-name').addEventListener('click', () => {
+    const emojis = ['🔥','✨','💚','🌸','😂','❤️‍🔥','🍿','👸','🇮🇳','📈'];
+    for(let i=0;i<15;i++){
+      const e = document.createElement('div');
+      e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      e.style.cssText = `position:fixed;font-size:${Math.random()*20+16}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;pointer-events:none;z-index:9999;animation:fadeIn 0.2s ease both,float2 1.2s ease ${Math.random()*0.3}s both;`;
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),1400);
+    }
+  });
+
+  // Extra CSS for easter egg
+  const style = document.createElement('style');
+  style.textContent = `@keyframes float2{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-80px) scale(0.5);opacity:0}}`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
